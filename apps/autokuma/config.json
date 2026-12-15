@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "name": "AutoKuma",
+  "id": "autokuma",
+  "available": true,
+  "short_desc": "AutoKuma creates Uptime Kuma monitors automatically from Docker container labels.",
+  "author": "BigBoot",
+  "port": 8983,
+  "categories": ["utilities"],
+  "description": "AutoKuma is a utility that automates the creation of Uptime Kuma monitors based on Docker container labels. Authentication against Uptime Kuma is done exclusively via a JWT token (AUTOKUMA__KUMA__AUTH_TOKEN).",
+  "tipi_version": 1,
+  "version": "2.0.0",
+  "source": "https://github.com/BigBoot/AutoKuma",
+  "website": "https://autokuma.bigboot.dev",
+  "exposable": false,
+  "supported_architectures": ["arm64", "amd64"],
+  "created_at": 1765800000000,
+  "updated_at": 1765800000000,
+  "dynamic_config": true,
+  "form_fields": [
+    {
+      "type": "text",
+      "label": "Uptime Kuma URL",
+      "hint": "e.g. http://uptime-kuma:3001",
+      "required": true,
+      "env_variable": "AUTOKUMA__KUMA__URL"
+    },
+    {
+      "type": "password",
+      "label": "Uptime Kuma JWT token",
+      "hint": "JWT token used for authentication (AUTOKUMA__KUMA__AUTH_TOKEN)",
+      "required": true,
+      "env_variable": "AUTOKUMA__KUMA__AUTH_TOKEN"
+    }
+  ]
+}
