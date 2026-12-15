@@ -6,16 +6,21 @@
   "short_desc": "AutoKuma creates Uptime Kuma monitors automatically from Docker container labels.",
   "author": "BigBoot",
   "port": 8983,
-  "categories": ["utilities"],
-  "description": "AutoKuma is a utility that automates the creation of Uptime Kuma monitors based on Docker container labels. Authentication against Uptime Kuma is done exclusively via a JWT token (AUTOKUMA__KUMA__AUTH_TOKEN).",
-  "tipi_version": 1,
+  "categories": [
+    "utilities"
+  ],
+  "description": "AutoKuma is a utility that automates the creation of Uptime Kuma monitors based on Docker container labels. It logs in with username and password; if MFA is enabled, the MFA secret (TOTP seed) is used to generate tokens automatically.",
+  "tipi_version": 2,
   "version": "2.0.0",
   "source": "https://github.com/BigBoot/AutoKuma",
   "website": "https://autokuma.bigboot.dev",
   "exposable": false,
-  "supported_architectures": ["arm64", "amd64"],
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
   "created_at": 1765800000000,
-  "updated_at": 1765800000000,
+  "updated_at": 1765850000000,
   "dynamic_config": true,
   "form_fields": [
     {
@@ -26,11 +31,23 @@
       "env_variable": "AUTOKUMA__KUMA__URL"
     },
     {
-      "type": "password",
-      "label": "Uptime Kuma JWT token",
-      "hint": "JWT token used for authentication (AUTOKUMA__KUMA__AUTH_TOKEN)",
+      "type": "text",
+      "label": "Uptime Kuma username",
       "required": true,
-      "env_variable": "AUTOKUMA__KUMA__AUTH_TOKEN"
+      "env_variable": "AUTOKUMA__KUMA__USERNAME"
+    },
+    {
+      "type": "password",
+      "label": "Uptime Kuma password",
+      "required": true,
+      "env_variable": "AUTOKUMA__KUMA__PASSWORD"
+    },
+    {
+      "type": "password",
+      "label": "Uptime Kuma MFA secret (if MFA is enabled)",
+      "hint": "The TOTP secret (base32 seed) shown when setting up 2FA, not a 6-digit code",
+      "required": false,
+      "env_variable": "AUTOKUMA__KUMA__MFA_SECRET"
     }
   ]
 }

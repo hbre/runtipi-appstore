@@ -2,7 +2,9 @@ AutoKuma is a utility that automates the creation of [Uptime Kuma](https://githu
 
 ## Authentication
 
-This app authenticates **exclusively with a JWT token** (`AUTOKUMA__KUMA__AUTH_TOKEN`). Username, password and MFA settings are not used.
+AutoKuma logs in to Uptime Kuma with username and password (`AUTOKUMA__KUMA__USERNAME` / `AUTOKUMA__KUMA__PASSWORD`).
+
+If MFA is enabled, provide the **MFA secret** (`AUTOKUMA__KUMA__MFA_SECRET`, the TOTP seed shown when setting up 2FA). AutoKuma generates the one-time codes itself. A single 6-digit MFA token is not suitable, as it expires after 30 seconds.
 
 ## Usage
 
