@@ -10,7 +10,7 @@
     "utilities"
   ],
   "description": "AutoKuma is a utility that automates the creation of Uptime Kuma monitors based on Docker container labels. It logs in with username and password; if MFA is enabled, the MFA secret (TOTP seed) is used to generate tokens automatically.",
-  "tipi_version": 2,
+  "tipi_version": 3,
   "version": "2.0.0",
   "source": "https://github.com/BigBoot/AutoKuma",
   "website": "https://autokuma.bigboot.dev",
@@ -40,14 +40,18 @@
       "type": "password",
       "label": "Uptime Kuma password",
       "required": true,
-      "env_variable": "AUTOKUMA__KUMA__PASSWORD"
+      "env_variable": "AUTOKUMA__KUMA__PASSWORD",
+      "min": 1,
+      "max": 512
     },
     {
       "type": "password",
       "label": "Uptime Kuma MFA secret (if MFA is enabled)",
       "hint": "The TOTP secret (base32 seed) shown when setting up 2FA, not a 6-digit code",
       "required": false,
-      "env_variable": "AUTOKUMA__KUMA__MFA_SECRET"
+      "env_variable": "AUTOKUMA__KUMA__MFA_SECRET",
+      "min": 1,
+      "max": 512
     }
   ]
 }
